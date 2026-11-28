@@ -5,6 +5,7 @@ import datetime
 STATE_FILE = os.path.expanduser('~/H2OIDE/STATE_TRACKER.json')
 
 def get_state():
+    """Get state (function)."""
     if not os.path.exists(STATE_FILE):
         return {
             "project_id": "none",
@@ -18,6 +19,10 @@ def get_state():
         return json.load(f)
 
 def update_state(key, value):
+    """Update state.
+
+    Args: key, value.
+    """
     state = get_state()
     state[key] = value
     state["last_updated"] = datetime.datetime.now().isoformat()
@@ -25,10 +30,15 @@ def update_state(key, value):
         json.dump(state, f, indent=2)
 
 def set_roadmap(roadmap_steps):
+    """Set roadmap.
+
+    Args: roadmap_steps.
+    """
     update_state("roadmap", roadmap_steps)
     update_state("current_step", 0)
 
 def advance_step():
+    """Advance step (function)."""
     state = get_state()
     if state["current_step"] < len(state.get("roadmap", [])) - 1:
         update_state("current_step", state["current_step"] + 1)
@@ -36,6 +46,10 @@ def advance_step():
     return False
 
 def inject_context(prompt):
+    """Inject context.
+
+    Args: prompt.
+    """
     state = get_state()
     rm = state.get('roadmap', [])
     step = state.get('current_step', 0)
