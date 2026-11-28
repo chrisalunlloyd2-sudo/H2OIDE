@@ -10,6 +10,7 @@ import datetime
 DB_PATH = os.path.expanduser('~/.matrix_ide/database/h2o_pedagogy.db')
 
 def init_layered_schema():
+    """Init layered schema (function)."""
     os.makedirs(os.path.dirname(DB_PATH), exist_ok=True)
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
