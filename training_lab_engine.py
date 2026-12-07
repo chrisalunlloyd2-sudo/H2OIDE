@@ -19,13 +19,16 @@ ORGANIZATIONS = ["continue_headless", "react_wrapper", "hybrid_matrix"]
 TRITON_PROMPT_FORMATS = ["xml_block", "markdown_code", "raw_text", "go_optimized_struct"]
 
 class TritonChooserLab:
+    """TritonChooserLab (class)."""
     def __init__(self):
+        """Init (function)."""
         os.makedirs(LAB_DIR, exist_ok=True)
         os.makedirs(REMOTE_LAB_DIR, exist_ok=True)
         self.winner_history_path = os.path.join(LAB_DIR, "success_weights.json")
         self.load_weights()
 
     def load_weights(self):
+        """Load weights (function)."""
         if os.path.exists(self.winner_history_path):
             with open(self.winner_history_path, 'r') as f:
                 self.weights = json.load(f)
@@ -33,12 +36,20 @@ class TritonChooserLab:
             self.weights = {"aichat": 1.0, "sqlite_layered": 1.0, "xml_block": 1.0}
 
     def save_weights(self, winner_config):
+        """Save weights.
+
+        Args: winner_config.
+        """
         for k, v in winner_config.items():
             self.weights[v] = self.weights.get(v, 1.0) + 0.1
         with open(self.winner_history_path, 'w') as f:
             json.dump(self.weights, f)
 
     def triton_chooser_logic(self, task_complexity):
+        """Triton chooser logic.
+
+        Args: task_complexity.
+        """
         if task_complexity < 0.3:
             return "Fast-Go-Kernel"
         elif task_complexity > 0.7:
@@ -48,6 +59,10 @@ class TritonChooserLab:
 
     def run_permutation_event(self, gen_id):
         # 1. Select with Success Weighting
+        """Run permutation event.
+
+        Args: gen_id.
+        """
         frontend = random.choices(FRONTENDS, weights=[self.weights.get(x, 1.0) for x in FRONTENDS])[0]
         db = random.choices(DATABASES, weights=[self.weights.get(x, 1.0) for x in DATABASES])[0]
         fmt = random.choices(TRITON_PROMPT_FORMATS, weights=[self.weights.get(x, 1.0) for x in TRITON_PROMPT_FORMATS])[0]
@@ -87,6 +102,10 @@ class TritonChooserLab:
         return report
 
     def save_event(self, report):
+        """Save event.
+
+        Args: report.
+        """
         md_path = os.path.join(REMOTE_LAB_DIR, f"PERMUTATION_{report['event_id']}.md")
         md_content = f"""# 🧪 LAB PERMUTATION: Gen {report['gen_id']}
 **ID:** `{report['event_id']}`
