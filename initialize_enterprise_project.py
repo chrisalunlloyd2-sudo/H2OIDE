@@ -9,6 +9,7 @@ import requests
 CREDS_PATH = os.path.expanduser("~/.gemini/oauth_creds.json")
 
 def get_token():
+    """Get token (function)."""
     try:
         with open(CREDS_PATH, 'r') as f:
             data = json.load(f)
@@ -112,6 +113,7 @@ By wrapping highly complex neural-symbolic loops, cross-device network protocols
 """
 
 def initialize():
+    """Initialize (function)."""
     project_root = "/data/data/com.termux/files/home"
     os.chdir(project_root)
     project_name = "MATRIX_GEN8_HOME"
