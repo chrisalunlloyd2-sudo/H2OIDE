@@ -14,6 +14,7 @@ from fuzzy_logic_gate import match_predictive_topology
 from anti_hang_watchdog import execute_with_watchdog
 
 class H2OIDE(cmd.Cmd):
+    """H2OIDE (class)."""
     intro = """
     =======================================================
        🌊 H2O CLI IDE - PEDAGOGY MATRIX (32-BIT/GGUF) 🌊
@@ -25,6 +26,7 @@ class H2OIDE(cmd.Cmd):
     prompt = '(H2O-IDE) > '
 
     def __init__(self):
+        """Init (function)."""
         super().__init__()
         self.gemini_api_key = self.extract_gemini_key()
         if not self.gemini_api_key:
@@ -36,6 +38,7 @@ class H2OIDE(cmd.Cmd):
         self.connect_agentic_network()
 
     def extract_gemini_key(self):
+        """Extract gemini key (function)."""
         if 'GEMINI_API_KEY' in os.environ:
             return os.environ['GEMINI_API_KEY']
         config_path = os.path.expanduser('~/.config/aichat/config.yaml')
@@ -52,6 +55,7 @@ class H2OIDE(cmd.Cmd):
         return None
 
     def connect_agentic_network(self):
+        """Connect agentic network (function)."""
         print("[*] Connecting to Agentic Network...")
         try:
             conn = sqlite3.connect(DB_PATH)
@@ -97,6 +101,10 @@ class H2OIDE(cmd.Cmd):
                 return "[+] Local Edge Response Stubbed. Code tracked successfully in Headless Workspace."
 
     def call_ai_engine(self, prompt_text, system_prompt=None):
+        """Call ai engine.
+
+        Args: prompt_text, system_prompt.
+        """
         if not system_prompt:
             system_prompt = "You are H2O IDE, a highly evolved pedagogical AI. 1. Make GitHub beautifully articulated. 2. Webcrawl to inject steps."
 
@@ -104,6 +112,10 @@ class H2OIDE(cmd.Cmd):
         return execute_with_watchdog(self._raw_ai_call, prompt_text, system_prompt)
 
     def save_conversation(self, role, content, style="default"):
+        """Save conversation.
+
+        Args: role, content, style.
+        """
         conn = sqlite3.connect(DB_PATH)
         c = conn.cursor()
         c.execute("INSERT INTO layer2_conversations (session_id, role, content, style, timestamp) VALUES (?, ?, ?, ?, ?)",
@@ -111,6 +123,10 @@ class H2OIDE(cmd.Cmd):
         conn.commit()
 
     def default(self, line):
+        """Default.
+
+        Args: line.
+        """
         if not line:
             return
         if "start project" in line.lower() or "new project" in line.lower():
@@ -144,11 +160,19 @@ class H2OIDE(cmd.Cmd):
         self.do_github_sync("")
 
     def do_github_sync(self, arg):
+        """Do github sync.
+
+        Args: arg.
+        """
         subprocess.run(["git", "add", "."], cwd=os.path.expanduser('~/H2OIDE'))
         subprocess.run(["git", "commit", "-m", "[H2O IDE] Autonomous RAG State Sync"], cwd=os.path.expanduser('~/H2OIDE'), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         print("[+] Sync complete.")
 
     def do_exit(self, arg):
+        """Do exit.
+
+        Args: arg.
+        """
         return True
 
 if __name__ == '__main__':

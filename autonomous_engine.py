@@ -9,6 +9,7 @@ from h2o_db_schema import DB_PATH
 # Combines OpenRouter API routing + Background Daemon + Continuous GitHub Sync
 
 def run_automated_tasks():
+    """Run automated tasks (function)."""
     print("[*] Starting H2O IDE Autonomous Engine...")
 
     # Check dependencies (Network, Git, etc)

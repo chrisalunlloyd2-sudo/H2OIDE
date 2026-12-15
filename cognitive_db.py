@@ -6,6 +6,7 @@ import datetime
 # Stores user preferences, network topology, and execution success patterns.
 
 def init_db():
+    """Init db (function)."""
     conn = sqlite3.connect('pedagogy_cognitive.db')
     cursor = conn.cursor()
 

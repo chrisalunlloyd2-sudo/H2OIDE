@@ -7,6 +7,7 @@ import requests
 import datetime
 
 def get_openrouter_config():
+    """Get openrouter config (function)."""
     config_path = os.path.expanduser('~/.config/aichat/config.yaml')
     api_key = None
     model = "meta-llama/llama-3.3-70b-instruct"
@@ -24,6 +25,10 @@ def get_openrouter_config():
     return api_key, model
 
 def log_interaction(prompt, response):
+    """Log interaction.
+
+    Args: prompt, response.
+    """
     log_path = os.path.expanduser('~/.matrix_ide/logs/agy_master.log')
     os.makedirs(os.path.dirname(log_path), exist_ok=True)
     with open(log_path, 'a') as f:
@@ -35,6 +40,10 @@ def log_interaction(prompt, response):
         f.write(log_line + "\n")
 
 def call_openrouter(prompt):
+    """Call openrouter.
+
+    Args: prompt.
+    """
     api_key, model = get_openrouter_config()
     if not api_key:
         print("Error: OpenRouter API key not found in aichat config.")
@@ -77,6 +86,7 @@ def call_openrouter(prompt):
     return text
 
 def main():
+    """Main (function)."""
     if len(sys.argv) > 2 and sys.argv[1] == '-p':
         prompt = " ".join(sys.argv[2:])
         print(call_openrouter(prompt))
